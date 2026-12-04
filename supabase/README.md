@@ -32,15 +32,14 @@ The React app is at the repository root. The in-workspace PHP/MySQL archive has 
 
    Keep the first administrator account protected and do not enable public role selection. Subsequent staff invitations are authorized against the active administrator profile.
 
-5. Set the frontend origin and deploy staff invitations:
+5. Deploy staff invitations:
 
    ```sh
-   supabase secrets set FRONTEND_URL=https://YOUR_FRONTEND_HOST
    supabase functions deploy invite-staff
    supabase functions deploy resend-staff-invitation
    ```
 
-   Supabase provides `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions; the `SUPABASE_` names are reserved and must not be added as custom secrets. Both functions check the caller's active admin profile; the service key is used only on the server. Pending staff invitations can be resent from the administrator's People list.
+   Supabase provides `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions; the `SUPABASE_` names are reserved and must not be added as custom secrets. Both functions check the caller's active admin profile; the service key is used only on the server. Their CORS and invitation redirects use `https://voltgrid-staging.vercel.app`; update the constant in both functions when the app gets a different public domain. Pending staff invitations can be resent from the administrator's People list.
 
 6. In Supabase Auth settings, configure the production site URL and allowed redirect URLs for `/set-password` and `/login`. Configure email confirmation and password recovery email delivery before enabling registrations.
 

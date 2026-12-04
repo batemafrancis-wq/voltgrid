@@ -1,6 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-const frontendUrl = Deno.env.get('FRONTEND_URL') ?? ''
+const frontendUrl = 'https://voltgrid-staging.vercel.app'
 const corsHeaders = {
   'Access-Control-Allow-Origin': frontendUrl,
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -23,7 +23,7 @@ Deno.serve(async (request: Request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY')
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
-  if (!authorization || !supabaseUrl || !anonKey || !serviceRoleKey || !frontendUrl) {
+  if (!authorization || !supabaseUrl || !anonKey || !serviceRoleKey) {
     return respond(500, 'Staff invitations are not configured on the server.')
   }
 
@@ -81,7 +81,7 @@ Deno.serve(async (request: Request) => {
   const { error: resendError } = await emailClient.auth.resend({
     type: 'signup',
     email: staff.email,
-    options: { emailRedirectTo: `${frontendUrl.replace(/\/$/, '')}/set-password` },
+    options: { emailRedirectTo: `${frontendUrl}/set-password` },
   })
   if (resendError) return respond(400, resendError.message)
 

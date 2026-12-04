@@ -11,3 +11,4 @@ dist/
 /frontend/
 /legacy-php/*
 !/legacy-php/README.md
+/supabase/.temp/
