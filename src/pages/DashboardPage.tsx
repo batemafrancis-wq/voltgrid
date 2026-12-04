@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { getLocalDateTimeMin } from '../lib/dateTime'
 import { useAuth, type Profile } from '../lib/useAuth'
 import { formatUgx, getErrorMessage, requireSupabase } from '../lib/supabase'
 import { StatusMessage } from '../components/StatusMessage'
@@ -360,7 +361,7 @@ function CustomerDashboard({
               <label>Service<input name="issue" maxLength={120} required /></label>
               <label>Location<input name="location" maxLength={180} required /></label>
               <label>Priority<select name="priority"><option>Routine</option><option>High</option><option>Urgent</option></select></label>
-              <label>Preferred date and time<input name="scheduled_for" type="datetime-local" required /></label>
+              <label>Preferred date and time<input name="scheduled_for" type="datetime-local" min={getLocalDateTimeMin()} required /></label>
               <label>Details<input name="description" maxLength={2000} /></label>
             </div>
             <button className="primary-btn" disabled={busy}>{busy ? 'Booking…' : 'Book service'}</button>

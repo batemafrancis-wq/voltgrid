@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { getLocalDateTimeMin } from '../lib/dateTime'
 import { useAuth } from '../lib/useAuth'
 import { formatUgx, getErrorMessage, isSupabaseConfigured, requireSupabase } from '../lib/supabase'
 import { StatusMessage } from '../components/StatusMessage'
@@ -434,7 +435,7 @@ export function ServicesPage() {
                 <label>Wireman<select name="wireman_id" required defaultValue=""><option value="" disabled>Choose a wireman</option>{directory.map((wireman) => <option value={wireman.wireman_id} key={wireman.wireman_id}>{wireman.owner_name} · ★ {wireman.average_rating}</option>)}</select></label>
                 <label>Service needed<select name="issue" required defaultValue=""><option value="" disabled>Choose a service</option><option>House wiring</option><option>Fault diagnosis</option><option>Socket / switch installation</option><option>Lighting installation</option><option>Distribution board work</option><option>Meter inspection</option><option>Generator connection</option><option>Other electrical work</option></select></label>
                 <label>Location<input name="location" maxLength={180} required /></label>
-                <label>Preferred date and time<input name="scheduled_for" type="datetime-local" required /></label>
+                <label>Preferred date and time<input name="scheduled_for" type="datetime-local" min={getLocalDateTimeMin()} required /></label>
                 <label>Work details<textarea name="description" rows={4} maxLength={2000} required /></label>
                 <button className="primary-btn" disabled={busy}>{busy ? 'Booking…' : 'Book service'}</button>
               </>

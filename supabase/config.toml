@@ -2,3 +2,6 @@ project_id = "wfoafiruzcdlvfhouwtr"
 
 [functions.invite-staff]
 verify_jwt = true
+
+[functions.resend-staff-invitation]
+verify_jwt = true
